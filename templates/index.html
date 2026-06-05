@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>AI Skin Disease Detector</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=15">
+</head>
+
+<body>
+
+    <div class="background-circle one"></div>
+    <div class="background-circle two"></div>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo">🩺</div>
+
+            <h1>AI Skin Disease Detector</h1>
+
+            <p>
+                Smart Medical Assistant for
+                Skin Disease Consultation
+            </p>
+        </div>
+
+        <form id="predictForm">
+
+            <div class="upload-box">
+                <label>
+                    📷 Upload Skin Image
+                </label>
+
+                <input
+                    type="file"
+                    id="file"
+                >
+            </div>
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask anything about symptoms, treatment..."
+                required
+            >
+
+            <button type="submit">
+                🚀 Ask AI Assistant
+            </button>
+
+        </form>
+
+        <div id="loading">
+            <div class="loader"></div>
+            <p>
+                AI is analyzing...
+            </p>
+        </div>
+
+        <div id="diseaseInfo"></div>
+
+        <div id="chatContainer"></div>
+
+    </div>
+
+<script>
+
+let currentDisease = null;
+
+document.getElementById(
+    "predictForm"
+).addEventListener(
+    "submit",
+    async function(e){
+
+    e.preventDefault();
+
+    const question =
+        document.getElementById(
+            "question"
+        ).value.trim();
+
+    const lowerQuestion =
+        question.toLowerCase();
+
+    // Exit chatbot
+    if(
+        lowerQuestion === "exit" ||
+        lowerQuestion === "exite"
+    ){
+
+        document.getElementById(
+            "chatContainer"
+        ).innerHTML = `
+            <div class="message bot">
+                👋 Thanks for consulting.
+                Stay healthy 💙
+            </div>
+        `;
+
+        return;
+    }
+
+    document.getElementById(
+        "loading"
+    ).style.display = "block";
+
+    const file =
+        document.getElementById(
+            "file"
+        ).files[0];
+
+    let formData =
+        new FormData();
+
+    // First upload
+    if(file){
+        formData.append(
+            "file",
+            file
+        );
+    }
+
+    // Multiple questions
+    if(currentDisease){
+        formData.append(
+            "disease",
+            currentDisease
+        );
+    }
+
+    formData.append(
+        "question",
+        question
+    );
+
+    try{
+
+        const response =
+            await fetch(
+                "/predict",
+                {
+                    method:"POST",
+                    body:formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        document.getElementById(
+            "loading"
+        ).style.display = "none";
+
+        if(data.error){
+
+            document.getElementById(
+                "chatContainer"
+            ).innerHTML = `
+                <div class="message bot">
+                    ${data.error}
+                </div>
+            `;
+
+            return;
+        }
+
+        // Store disease
+        if(data.predicted_disease){
+
+            currentDisease =
+                data.predicted_disease;
+
+            document.getElementById(
+                "diseaseInfo"
+            ).innerHTML = `
+                <div class="disease-card">
+
+                    <h2>
+                        🩺
+                        ${data.predicted_disease}
+                    </h2>
+
+                    ${
+                        data.confidence
+                        ?
+                        `<p>
+                        Confidence:
+                        ${data.confidence}%
+                        </p>`
+                        :
+                        ""
+                    }
+
+                </div>
+            `;
+        }
+
+        // ONLY latest answer shown
+        document.getElementById(
+            "chatContainer"
+        ).innerHTML = `
+
+            <div class="message user">
+                <strong>
+                Question:
+                </strong>
+                <br>
+                ${question}
+            </div>
+
+            <div class="message bot">
+                <strong>
+                Answer:
+                </strong>
+                <br><br>
+
+                ${data.answer.replace(
+                    /\n/g,
+                    "<br>"
+                )}
+            </div>
+        `;
+
+        document.getElementById(
+            "question"
+        ).value = "";
+
+    }catch(error){
+
+        document.getElementById(
+            "loading"
+        ).style.display = "none";
+
+        document.getElementById(
+            "chatContainer"
+        ).innerHTML = `
+            <div class="message bot">
+                Something went wrong.
+            </div>
+        `;
+    }
+
+});
+
+</script>
+
+</body>
+</html>

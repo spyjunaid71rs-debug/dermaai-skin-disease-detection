@@ -1,0 +1,26 @@
+[
+    {
+        "session": 1,
+        "date": "2026-06-05",
+        "start_time": "08:50:40",
+        "disease": "Psoriasis",
+        "chats": [
+            {
+                "question": "What is Psoriasis?",
+                "answer": "Clinical Features of Psoriasis:\n\n1. Red and scaly plaques\n2. Well-defined edges\n3. Silvery white scale (except in skin folds)\n4. Itch (mild to severe)\n5. New lesions on damaged skin (Koebner phenomenon)\n6. Brown or pale marks after clearing up\n7. Pinpoint bleeding (Auspitz sign)"
+            },
+            {
+                "question": "is it small or dangerous disease",
+                "answer": "Clinical Features of Psoriasis:\n\n1. Red, scaly plaques with well-defined edges.\n2. Silvery white scale (except in skin folds).\n3. Common sites: scalp, elbows, knees.\n4. Plaques are very persistent without treatment.\n5. Mild to severe itching can occur."
+            },
+            {
+                "question": "name of disease",
+                "answer": "Atopic dermatitis, also known as atopic eczema."
+            },
+            {
+                "question": "for which type of people it came",
+                "answer": "Atopic dermatitis typically affects people with an 'atopic tendency' who have:\n\n1. Hay fever\n2. Asthma\n3. Food allergies\n\nAll races can be affected, but some are more susceptible."
+            }
+        ]
+    }
+]

@@ -1,0 +1,16 @@
+
+Data/
+
+skin_model_65acc.keras
+skin_model.h5
+
+
+practice/
+*.ipynb
+
+chroma__db/
+
+
+
+
+
